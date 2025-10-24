@@ -28,21 +28,14 @@ def resultado():
     return "La mutiplicacion de {} y {} es {}".format(n1,n2,int(n1)*int(n2))
 
 """ Distancias """
-@app.route("/distancia")
+@app.route("/distancia/", methods=["POST","GET"])
 def distancia():
-    x1 = request.args.get("x1")
-    y1 = request.args.get("y1")
-    x2 = request.args.get("x2")
-    y2 = request.args.get("y2")
-    resultado = ""
+    x1 = float(request.args.get("x1", 0))
+    y1 = float(request.args.get("y1", 0))
+    x2 = float(request.args.get("x2", 0))
+    y2 = float(request.args.get("y2", 0))
 
-    if x1 and y1 and x2 and y2:
-        x1 = float(x1)
-        y1 = float(y1)
-        x2 = float(x2)
-        y2 = float(y2)
-        resultado = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
-
+    resultado = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
     return render_template("distancia.html", resultado=resultado)
    
     
@@ -70,7 +63,10 @@ def suma(a, b):
 def func12():
     return ""
 
-
+""" FIGURAS """
+@app.route("/figuras",methods=['POST','GET'])
+def figuras():
+    return render_template("figuras.html")
 
 
 if __name__ == '__main__':

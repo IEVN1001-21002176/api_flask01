@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block contenido %}
+
+{% import "_macros.html" as macros %}
+<h1>Figuras Geometricas</h1>
+
+<form action="/figuras" method="post">
+    <div >
+        <input type="radio" name="figuras" value="triangulo">triangulo
+        <input type="radio" name="figuras" value="pentagono">pentagono
+        <input type="radio" name="figuras" value="rectangulo">rectangulo
+        <input type="radio" name="figuras" value="circulo">circulo
+    </div>
+<br>
+    {{macros.campo1('lado','lado del cuadrado')}}
+
+    {{macros.campo1('base', 'Base del triangulo', 'number')}}
+
+    {{macros.campo1('altura', 'Altura del triangulo')}}
+
+    {{macros.campo1('radio', 'Radio del circulo')}}
+
+    <br>
+
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+{% endblock %}
